@@ -4,6 +4,7 @@ import { blogIndexSeo, blogPostSeo, blogRss, headTags, legacyRedirects, notFound
 import { livePosts, mountBlogApi } from "./blog-api";
 import { blogDataScript, renderBlogIndex, renderBlogPost } from "./blog-render";
 import { hasSession, mountLeadDesk } from "./lead-desk-api";
+import { renderSeoPage } from "./page-render";
 import { findPostBySlug } from "./store";
 import { uploadDirectory } from "./uploads";
 
@@ -77,10 +78,11 @@ export function createApp({ template, staticDir }: AppOptions) {
     return res.status(404).type("html").send(page(notFoundSeo));
   });
 
-  // Client-side routing for everything else.
+  // Client-side routing for everything else, with semantic SSR fallback for indexable routes.
   app.get("*", (req, res) => {
     const entry = seoForPath(req.path);
-    res.status(entry ? 200 : 404).type("html").send(page(entry ?? notFoundSeo));
+    const body = entry && !entry.noindex ? renderSeoPage(req.path) : "";
+    res.status(entry ? 200 : 404).type("html").send(page(entry ?? notFoundSeo, body));
   });
 
   return app;

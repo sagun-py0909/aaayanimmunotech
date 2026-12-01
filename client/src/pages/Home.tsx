@@ -57,7 +57,7 @@ export default function Home() {
             </div>
             <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
               {sectors.map((sector, index) => <Link key={sector.slug} href={`/sectors/${sector.slug}`} className={`group relative min-h-[360px] overflow-hidden bg-[#651B26] ${index < 2 ? "lg:col-span-3 lg:min-h-[420px]" : "lg:col-span-2"} ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}>
-                <img src={sector.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={sector.image} alt={`${sector.title} — wellness equipment installation`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#2E0A10]/90 via-[#2E0A10]/25 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5"><div className="text-[10px] uppercase tracking-[0.16em] text-[#C5A059]">{pad(index)} / {sector.label}</div><h3 className="mt-2 font-serif text-3xl">{sector.title}</h3><p className="mt-2 max-w-[340px] text-xs leading-5 text-white/65">{sector.subtitle}</p><span className="mt-4 inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-white/75">Explore sector <ArrowRight size={13} className="transition group-hover:translate-x-1" /></span></div>
               </Link>)}

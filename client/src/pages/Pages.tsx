@@ -92,7 +92,7 @@ export function ProductDetail() {
   return <div className="min-h-screen bg-[#f4f1ea] text-[#4E141D]"><SiteHeader />
     {/* A product with a video opens on it: full screen, muted and looping, with a cue to scroll on to the details. */}
     {video && <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#2E0A10] text-white">
-      <video src={video.src} poster={video.poster} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
+      <video src={video.src} poster={video.poster} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(46,10,16,.85)_0%,rgba(46,10,16,.15)_45%,rgba(46,10,16,.35)_100%)]" />
       <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 pb-28 lg:px-16 lg:pb-32">
         <div className="text-[10px] uppercase tracking-[0.24em] text-[#C5A059] lg:text-xs">{product.type}</div>

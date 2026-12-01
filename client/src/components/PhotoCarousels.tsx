@@ -61,9 +61,9 @@ export function HeroCarousel({ onExplore, onEnquire }: { onExplore: () => void; 
       <div className="flex h-full">
         {heroSlides.map((item, index) => <div key={item.image} className={`relative h-full min-w-0 flex-[0_0_100%] overflow-hidden ${"flip" in item && item.flip ? "-scale-x-100" : ""}`} aria-roledescription="slide" aria-label={`${index + 1} of ${heroSlides.length}`}>
           {/* None of these photos is large enough to fill a desktop screen, so there a blurred copy fills the background and the photo itself sits uncropped on the right at no more than its own size. Phones show it full-bleed, where it stays sharp. */}
-          <img src={item.image} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} className="absolute inset-0 h-full w-full object-cover lg:scale-110 lg:opacity-50 lg:blur-2xl" />
+          <img src={item.image} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} decoding={index === 0 ? "sync" : "async"} className="absolute inset-0 h-full w-full object-cover lg:scale-110 lg:opacity-50 lg:blur-2xl" />
           <div className="absolute inset-0 hidden items-center justify-center lg:left-auto lg:flex lg:w-[56%] lg:pb-36 lg:pl-0 lg:pr-16 lg:pt-32">
-            <img src={item.image} alt="" loading={index === 0 ? "eager" : "lazy"} className="max-h-full max-w-full rounded-2xl object-contain shadow-[0_30px_80px_rgba(20,4,8,.55)]" />
+            <img src={item.image} alt="" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : undefined} decoding={index === 0 ? "sync" : "async"} className="max-h-full max-w-full rounded-2xl object-contain shadow-[0_30px_80px_rgba(20,4,8,.55)]" />
           </div>
         </div>)}
       </div>
@@ -74,8 +74,8 @@ export function HeroCarousel({ onExplore, onEnquire }: { onExplore: () => void; 
     <div className="pointer-events-none relative mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 pb-8 pt-32 lg:px-16 lg:pb-10">
       <div className="pointer-events-auto max-w-[640px]">
         <div className="mb-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-[#d7c79e]"><span className="h-px w-10 bg-[#d7c79e]" /> Recovery · Performance · Longevity</div>
-        <h1 className="font-serif text-[clamp(3.2rem,7vw,7.5rem)] leading-[.88] tracking-[-0.045em]">Recovery equipment, <em className="font-light text-[#d6c6a1]">elevated.</em></h1>
-        <p className="mt-6 max-w-[420px] text-[15px] leading-7 text-white/75">Hyperbaric, cryotherapy and red light systems — supplied and installed across India.</p>
+        <h1 className="font-serif text-[clamp(3.2rem,7vw,7.5rem)] leading-[.88] tracking-[-0.045em]">Wellness &amp; recovery equipment, <em className="font-light text-[#d6c6a1]">elevated.</em></h1>
+        <p className="mt-6 max-w-[440px] text-[15px] leading-7 text-white/75">Hyperbaric oxygen chambers, cryotherapy and red light therapy — supplied and installed across India.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button onClick={onExplore} className="group inline-flex items-center gap-3 bg-[#C5A059] px-5 py-3.5 text-[10px] uppercase tracking-[0.18em] text-[#4E141D] transition hover:bg-[#f4e9cc]">Explore systems <ArrowRight size={14} className="transition group-hover:translate-x-1" /></button>
           <button onClick={onEnquire} className="inline-flex items-center gap-3 border border-white/35 px-5 py-3.5 text-[10px] uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white/10">Talk to a specialist</button>
@@ -91,7 +91,7 @@ export function HeroCarousel({ onExplore, onEnquire }: { onExplore: () => void; 
           </Link>
         </div>
         <div className="flex items-center gap-4">
-          <div className="hidden gap-2 md:flex">{heroSlides.map((item, index) => <button key={item.image} onClick={() => embla?.scrollTo(index)} aria-label={`Show ${item.title}`} aria-current={index === selected} className={`relative h-14 w-20 overflow-hidden border transition ${index === selected ? "border-[#C5A059] opacity-100" : "border-white/20 opacity-55 hover:opacity-90"}`}><img src={item.image} alt="" className="h-full w-full object-cover" /></button>)}</div>
+          <div className="hidden gap-2 md:flex">{heroSlides.map((item, index) => <button key={item.image} onClick={() => embla?.scrollTo(index)} aria-label={`Show ${item.title}`} aria-current={index === selected} className={`relative h-14 w-20 overflow-hidden border transition ${index === selected ? "border-[#C5A059] opacity-100" : "border-white/20 opacity-55 hover:opacity-90"}`}><img src={item.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" /></button>)}</div>
           <div className="flex gap-2"><button onClick={() => embla?.scrollPrev()} className={arrowButton} aria-label="Previous slide"><ArrowLeft size={16} /></button><button onClick={() => embla?.scrollNext()} className={arrowButton} aria-label="Next slide"><ArrowRight size={16} /></button></div>
         </div>
       </div>

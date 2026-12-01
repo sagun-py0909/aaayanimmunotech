@@ -76,4 +76,114 @@ export const seedPosts: Post[] = [
 <h2 id="next-steps">Next steps</h2>
 <p>If you are comparing options, start with the room rather than the chamber: its floor, its access, its power and who will run it. The <a href="/guides/hbot-buying-guide">HBOT equipment cost guide</a> explains what drives the quotation, and a <a href="/contact?product=hyperbaric-oxygen-hbot">site-specific quotation</a> from us starts with exactly those questions.</p>`,
   },
+  {
+    id: 2,
+    slug: "electric-vs-nitrogen-cryotherapy-chamber-india",
+    title: "Electric vs nitrogen cryotherapy chambers: running costs, safety and room requirements",
+    metaTitle: "Electric vs Nitrogen Cryotherapy Chamber India | AAAyan",
+    metaDescription: "Compare electric whole body cryotherapy chambers and nitrogen cryo cabins in India: power, ventilation, liquid nitrogen supply, safety and operating cost.",
+    excerpt: "Both drop skin temperature in three minutes, but they ask completely different things of your building, your staff and your monthly operating budget.",
+    coverImage: "/images/photos/cryo-whole-body-cabin.webp",
+    coverAlt: "Electric whole body cryotherapy cabin with blue interior lighting",
+    category: "Equipment explained",
+    tags: ["cryotherapy", "whole body cryo", "buying", "installation"],
+    relatedProducts: ["whole-body-cryotherapy-chambers", "partial-body-cryo", "localized-cryotherapy-chillers"],
+    author: "AAAyan Immunotech",
+    status: "published",
+    publishAt: "2026-10-18T04:30:00.000Z",
+    createdAt: "2026-10-18T04:30:00.000Z",
+    updatedAt: "2026-10-18T04:30:00.000Z",
+    previousSlugs: [],
+    bodyHtml: `<p>When facilities shortlist <a href="/equipment/cryotherapy-chambers">cryotherapy chambers in India</a>, the first fork in the road is whether to specify a nitrogen-free <a href="/products/whole-body-cryotherapy-chambers">electric whole body cryo cabin</a> or a liquid-nitrogen <a href="/products/partial-body-cryo">partial body cryo unit</a>. Both deliver a two-to-three-minute cold exposure session, yet their utility requirements, ongoing consumables and room safety rules are very different.</p>
+<h2 id="how-each-system-cools">How each system cools</h2>
+<p>A <strong>nitrogen cryosauna</strong> cools the cabin by evaporating liquid nitrogen stored in pressurised dewars. The user's head remains above the cabin rim so they breathe room air.</p>
+<p>An <strong>electric cryotherapy chamber</strong> uses closed-loop refrigeration compressors and heat exchangers to chill breathable air inside an enclosed walk-in cabin — no liquid nitrogen enters the building.</p>
+<h2 id="side-by-side-comparison">Side-by-side comparison for Indian facilities</h2>
+<table>
+  <thead><tr><th>Factor</th><th>Electric Whole Body Cryo</th><th>Nitrogen Partial Body Cryo</th></tr></thead>
+  <tbody>
+    <tr><td>Consumables</td><td>Electricity only — no gas deliveries</td><td>Liquid nitrogen dewar refills and evaporation loss</td></tr>
+    <tr><td>Power requirement</td><td>Dedicated three-phase commercial supply</td><td>Standard single-phase supply for controls and fans</td></tr>
+    <tr><td>Ventilation &amp; sensors</td><td>Heat rejection / exhaust for chillers</td><td>Forced room exhaust and oxygen-depletion alarm</td></tr>
+    <tr><td>Head exposure</td><td>Full-body walk-in, uniform temperature</td><td>Head outside the cabin</td></tr>
+    <tr><td>Best suited to</td><td>High-throughput clubs, hospitals, hotels</td><td>Lower daily volume or sites without 3-phase power</td></tr>
+  </tbody>
+</table>
+<h2 id="operating-cost-and-supply-chain">Operating cost and supply chain</h2>
+<p>In metro cities, liquid nitrogen is readily available, but dewar boil-off means you pay for gas even on quiet days. An electric chamber carries a higher upfront equipment price, yet the per-session marginal cost drops sharply once you run more than eight to ten sessions a day. Our <a href="/guides/cryotherapy-buying-guide">cryotherapy buying guide</a> breaks down these capital vs operating trade-offs.</p>
+<h2 id="installation-checks">What to verify before ordering</h2>
+<ul>
+  <li>Confirm whether three-phase power and outdoor condenser/heat-rejection routing are available in the <a href="/guides/installation-requirements">installation requirements</a>.</li>
+  <li>For nitrogen rooms, plan dewar delivery access (service lift or ground-floor roll-in) and mandatory oxygen monitoring.</li>
+  <li>Match the unit to your target audience — <a href="/sectors/sports-performance">sports performance centres</a> often favour electric walk-in cabins for back-to-back squad recovery.</li>
+</ul>
+<h2 id="next-steps">Requesting a room-matched specification</h2>
+<p>Share your room dimensions, floor level and electrical capacity via our <a href="/contact?product=whole-body-cryotherapy-chambers">quotation form</a>, and our engineers will confirm which architecture fits your site.</p>`,
+  },
+  {
+    id: 3,
+    slug: "red-light-therapy-bed-wavelengths-and-roi",
+    title: "Commercial red light therapy beds: wavelengths, irradiance and room ROI",
+    metaTitle: "Commercial Red Light Therapy Bed Guide & ROI | AAAyan",
+    metaDescription: "What to check when buying a commercial red light therapy bed in India: 660nm and 850nm wavelengths, irradiance, session throughput and payback.",
+    excerpt: "Not all LED beds are built equal. Here is how wavelength mix, irradiance at skin distance and cooling design determine both session quality and commercial payback.",
+    coverImage: "/images/photos/red-light-bed.webp",
+    coverAlt: "Full-body commercial red light photobiomodulation therapy bed with canopy open",
+    category: "Buying guides",
+    tags: ["red light therapy", "photobiomodulation", "pbm", "buying"],
+    relatedProducts: ["red-light-pbm-therapy-beds", "red-light-panel"],
+    author: "AAAyan Immunotech",
+    status: "published",
+    publishAt: "2026-11-05T04:30:00.000Z",
+    createdAt: "2026-11-05T04:30:00.000Z",
+    updatedAt: "2026-11-05T04:30:00.000Z",
+    previousSlugs: [],
+    bodyHtml: `<p>Among all recovery modalities, a <a href="/products/red-light-pbm-therapy-beds">commercial red light therapy bed</a> is often the easiest room to add to an existing clinic, gym or hotel spa. It needs no plumbing, no gas cylinders and minimal supervision. However, brochure specs vary widely — knowing which numbers matter protects your investment.</p>
+<h2 id="wavelengths-that-matter">Wavelengths: red vs near-infrared</h2>
+<p>Commercial photobiomodulation (PBM) beds combine visible red light (typically <strong>630 nm – 660 nm</strong>) with near-infrared light (<strong>810 nm – 850 nm</strong>, and on multi-band beds, 940 nm). Dual- or multi-wavelength arrays ensure uniform coverage across both surface tissue and deeper muscle groups in a single 10-to-15-minute session.</p>
+<h2 id="irradiance-and-cooling">Irradiance and thermal management</h2>
+<ul>
+  <li><strong>Irradiance (mW/cm²):</strong> Look for verified irradiance measured at the acrylic bed surface, not at the bare diode. Higher, even output keeps sessions to 10–15 minutes, increasing daily room capacity.</li>
+  <li><strong>Active cooling:</strong> High-density LED arrays generate heat. Quiet internal fans and medical-grade acrylic keep the client comfortable and extend LED lifespan.</li>
+  <li><strong>Bed vs panel:</strong> A <a href="/products/red-light-panel">free-standing red light panel</a> suits compact studios or home setups, while a clamshell or tunnel <a href="/equipment/red-light-therapy">photobiomodulation bed</a> delivers 360-degree exposure in half the time.</li>
+</ul>
+<h2 id="commercial-throughput">Throughput and room economics</h2>
+<p>Because a PBM bed is self-contained and non-invasive, staff turnover between clients takes under five minutes (wipe-down and preset selection). In <a href="/sectors/gyms-spas-hotels">gyms, spas and hotels</a>, operators routinely pair a 12-minute red light session with cryotherapy or floatation as a bundled recovery pass.</p>
+<p>For a full breakdown of equipment tiers and room budgeting, read our <a href="/guides/red-light-therapy-buying-guide">red light therapy buying guide</a> or <a href="/contact?product=red-light-pbm-therapy-beds">request a written quotation</a>.</p>`,
+  },
+  {
+    id: 4,
+    slug: "how-to-plan-a-commercial-recovery-room-in-india",
+    title: "How to plan a commercial recovery room in India: layout, sequence and utilities",
+    metaTitle: "Commercial Recovery Room Design & Setup India | AAAyan",
+    metaDescription: "Plan a commercial wellness and recovery room in India: combining HBOT, cryotherapy, red light therapy and cold plunge with proper power and flow.",
+    excerpt: "Buying three machines is easy; fitting them into one floor plan with clean client flow, acoustic separation and adequate electrical load is where projects succeed.",
+    coverImage: "/images/photos/recovery-centre.webp",
+    coverAlt: "Commercial wellness recovery centre interior with dedicated therapy zones",
+    category: "Facility design",
+    tags: ["facility design", "recovery centre", "installation", "turnkey"],
+    relatedProducts: ["hyperbaric-oxygen-hbot", "whole-body-cryotherapy-chambers", "red-light-pbm-therapy-beds", "cold-plunge"],
+    author: "AAAyan Immunotech",
+    status: "published",
+    publishAt: "2026-11-22T04:30:00.000Z",
+    createdAt: "2026-11-22T04:30:00.000Z",
+    updatedAt: "2026-11-22T04:30:00.000Z",
+    previousSlugs: [],
+    bodyHtml: `<p>More clinics, athletic academies and <a href="/sectors/corporate-wellness">corporate wellness campuses</a> in India are moving from single-device rooms to multi-modality recovery circuits. Designing the space before ordering equipment avoids costly civil rework later.</p>
+<h2 id="zoning-wet-vs-dry">Separate wet and dry zones</h2>
+<p>A common mistake is placing dry electrical equipment next to wet stations. Group your floor plan into two clear zones:</p>
+<ul>
+  <li><strong>Dry zone:</strong> <a href="/products/hyperbaric-oxygen-hbot">Hyperbaric oxygen chambers</a>, <a href="/products/red-light-pbm-therapy-beds">red light therapy beds</a> and <a href="/products/whole-body-cryotherapy-chambers">electric cryotherapy cabins</a>. These need climate control, dedicated circuits and acoustic buffering for compressors.</li>
+  <li><strong>Wet zone:</strong> <a href="/products/cold-plunge">Cold plunge tubs</a> and <a href="/products/float-tanks-wet">sensory floatation pods</a>, which require floor drains, waterproof tiling, humidity extraction and nearby shower access.</li>
+</ul>
+<h2 id="client-circuit-sequence">Design around the client circuit</h2>
+<p>Most high-performing facilities schedule 45-to-60-minute circuits — for example, 3 minutes of whole-body cryo or 12 minutes of red light followed by 60 minutes in HBOT. Keeping changing rooms central between wet and dry zones cuts turnaround time between bookings.</p>
+<h2 id="utilities-checklist">Early-stage utilities checklist</h2>
+<ul>
+  <li><strong>Electrical load:</strong> Sum the peak kW draw of all chillers, compressors and HVAC, plus 20% headroom.</li>
+  <li><strong>Doorways &amp; lifts:</strong> Check clear width and turning radius for rigid vessels before civil partitions go up.</li>
+  <li><strong>Service access:</strong> Leave rear/side clearance as specified in our <a href="/guides/installation-requirements">installation requirements guide</a>.</li>
+</ul>
+<p>Planning a new facility? Start with <a href="/guides/build-your-centre">Build Your Centre</a> or <a href="/contact">send us your floor plan</a> for a turnkey layout and quotation.</p>`,
+  },
 ];

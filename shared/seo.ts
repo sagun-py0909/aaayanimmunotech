@@ -1,4 +1,4 @@
-import { catalogue, categories, contact, equipmentPages, guideLabels, guides, plainText, productAliases, productsForLegacyCategory, sectors, type Product } from "./site";
+import { catalogue, categories, categoryImage, contact, equipmentPages, guideImages, guideLabels, guides, plainText, productAliases, productsForLegacyCategory, sectors, type Product } from "./site";
 import type { Faq } from "./content-types";
 import { categorySlug, htmlToText, wordCount, type PostSummary, type PublicPost } from "./blog";
 
@@ -98,7 +98,7 @@ function buildEntries(): SeoEntry[] {
       ogType: "website",
       changefreq: "weekly",
       priority: 1,
-      graph: [ORGANIZATION, WEBSITE, INSTALL_SERVICE, webPage("WebPage", "/", `Wellness Equipment Supplier India | ${BRAND}`, { about: { "@id": `${SITE}/#organization` } })],
+      graph: [ORGANIZATION, WEBSITE, INSTALL_SERVICE, webPage("WebPage", "/", `Wellness Equipment Supplier India | ${BRAND}`, { about: { "@id": `${SITE}/#organization` } }), itemList("Featured wellness equipment", catalogue.slice(0, 6))],
     },
     {
       path: "/products",
@@ -114,24 +114,37 @@ function buildEntries(): SeoEntry[] {
   for (const page of equipmentPages) {
     const path = `/equipment/${page.slug}`;
     const products = productsForLegacyCategory(page.slug);
+    const image = absolute(categoryImage(page.slug));
     entries.push({
       path,
       title: page.metaTitle,
       description: page.metaDescription,
       ogType: "website",
+      image,
+      imageAlt: page.breadcrumb,
       changefreq: "monthly",
       priority: 0.9,
-      graph: [webPage("CollectionPage", path, page.metaTitle), ...(products.length ? [itemList(page.breadcrumb, products)] : []), ...faqPage(page.faqs), breadcrumb([["Home", "/"], ["Equipment", "/products"], [page.breadcrumb, path]])],
+      graph: [webPage("CollectionPage", path, page.metaTitle, { primaryImageOfPage: { "@type": "ImageObject", url: image } }), ...(products.length ? [itemList(page.breadcrumb, products)] : []), ...faqPage(page.faqs), breadcrumb([["Home", "/"], ["Equipment", "/products"], [page.breadcrumb, path]])],
     });
   }
 
   for (const item of catalogue) {
     const path = `/products/${item.id}`;
+    const primaryImage = absolute(item.images[0] ?? item.image);
+    const videoNodes: Node[] = (item.videos ?? []).map((video) => ({
+      "@type": "VideoObject",
+      name: `${item.name} — ${item.type}`,
+      description: item.description,
+      thumbnailUrl: absolute(video.poster),
+      contentUrl: absolute(video.src),
+    }));
     entries.push({
       path,
       title: productTitles[item.id] ?? `${item.name} — ${item.type} | ${BRAND}`,
       description: clamp(`${item.description} Supplied, installed and serviced by AAAyan Immunotech. Request a quotation.`),
       ogType: "product",
+      image: primaryImage,
+      imageAlt: `${item.name} — ${item.type}`,
       changefreq: "monthly",
       priority: 0.8,
       // No `offers`: pricing is quote-on-request, and a placeholder price would violate structured-data policy.
@@ -142,12 +155,13 @@ function buildEntries(): SeoEntry[] {
           name: item.name,
           description: item.description,
           category: item.type,
-          image: item.images.map((image) => `${SITE}${image}`),
+          image: item.images.map((image) => absolute(image)),
           brand: { "@type": "Brand", name: BRAND },
           url: `${SITE}${path}`,
           additionalProperty: item.specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
           isRelatedTo: { "@id": `${SITE}/#installation-service` },
         },
+        ...videoNodes,
         breadcrumb([["Home", "/"], ["Products", "/products"], [item.name, path]]),
       ],
     });
@@ -165,15 +179,18 @@ function buildEntries(): SeoEntry[] {
 
   for (const sector of sectors) {
     const path = `/sectors/${sector.slug}`;
+    const image = absolute(sector.image);
     entries.push({
       path,
       title: sector.metaTitle,
       description: sector.metaDescription,
       ogType: "website",
+      image,
+      imageAlt: sector.title,
       changefreq: "monthly",
       priority: 0.8,
       graph: [
-        { "@type": "Service", "@id": `${SITE}${path}#service`, serviceType: sector.title, name: `${sector.title} equipment supply and installation`, provider: { "@id": `${SITE}/#organization` }, areaServed: [{ "@type": "Country", name: "India" }], description: sector.metaDescription },
+        { "@type": "Service", "@id": `${SITE}${path}#service`, serviceType: sector.title, name: `${sector.title} equipment supply and installation`, provider: { "@id": `${SITE}/#organization` }, areaServed: [{ "@type": "Country", name: "India" }], description: sector.metaDescription, image },
         ...faqPage(sector.faqs),
         breadcrumb([["Home", "/"], ["Sectors", "/sectors"], [sector.title, path]]),
       ],
@@ -192,14 +209,17 @@ function buildEntries(): SeoEntry[] {
 
   for (const page of guides) {
     const path = `/guides/${page.slug}`;
+    const image = absolute(guideImages[page.slug] ?? categoryImage("hyperbaric-oxygen-chambers"));
     entries.push({
       path,
       title: page.metaTitle,
       description: page.metaDescription,
       ogType: "article",
+      image,
+      imageAlt: guideLabels[page.slug] ?? page.breadcrumb,
       changefreq: "monthly",
       priority: 0.8,
-      graph: [webPage("WebPage", path, plainText(page.headingHtml)), ...faqPage(page.faqs), breadcrumb([["Home", "/"], ["Guides", "/guides"], [guideLabels[page.slug] ?? page.breadcrumb, path]])],
+      graph: [webPage("WebPage", path, plainText(page.headingHtml), { primaryImageOfPage: { "@type": "ImageObject", url: image } }), ...faqPage(page.faqs), breadcrumb([["Home", "/"], ["Guides", "/guides"], [guideLabels[page.slug] ?? page.breadcrumb, path]])],
     });
   }
 
@@ -352,7 +372,10 @@ Sitemap: ${SITE}/sitemap.xml
 
 export const BLOG_RSS = `${SITE}/blog/rss.xml`;
 const rssLink = { rel: "alternate", type: "application/rss+xml", title: `${BRAND} blog`, href: BLOG_RSS };
-const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith("/") ? "" : "/"}${url}`);
+// A hoisted function, not a const: buildEntries() runs at module load, above this line.
+function absolute(url: string) {
+  return /^https?:\/\//.test(url) ? url : `${SITE}${url.startsWith("/") ? "" : "/"}${url}`;
+}
 
 export function blogIndexSeo(posts: PostSummary[]): SeoEntry {
   return {

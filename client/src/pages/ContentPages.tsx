@@ -54,7 +54,7 @@ function ContentLayout({ page, section, sectionHref, image, products }: { page: 
               <div className="mt-8 max-w-[580px] space-y-4">{page.ledes.map((lede) => <Html key={lede} as="p" html={lede} className={`text-[15px] leading-7 text-[#5f5b53] ${proseLinks}`} />)}</div>
               <ActionLinks actions={page.actions} />
             </div>
-            <div className="relative aspect-[1.1] overflow-hidden bg-[#651B26]"><img src={image} alt="" className="h-full w-full object-cover" /></div>
+            <div className="relative aspect-[1.1] overflow-hidden bg-[#651B26]"><img src={image} alt={page.breadcrumb} className="h-full w-full object-cover" /></div>
           </div>
         </div>
       </section>
@@ -115,7 +115,7 @@ export function Guides() {
       <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 xl:grid-cols-3">{group.slugs.map((slug) => {
         const guide = guides.find((item) => item.slug === slug);
         if (!guide) return null;
-        return <Link key={slug} href={`/guides/${slug}`} className="group block"><div className="aspect-[1.3] overflow-hidden bg-[#651B26]"><img src={guideImages[slug]} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div><div className="pt-5"><div className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059]">{guide.eyebrow}</div><h3 className="mt-3 font-serif text-3xl leading-[.98]">{guideLabels[slug]}</h3><p className="mt-3 text-sm leading-6 text-[#6f6a61]">{guide.metaDescription}</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em]">Read guide <ArrowRight size={14} /></span></div></Link>;
+        return <Link key={slug} href={`/guides/${slug}`} className="group block"><div className="aspect-[1.3] overflow-hidden bg-[#651B26]"><img src={guideImages[slug]} alt={guideLabels[slug] ?? guide.breadcrumb} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div><div className="pt-5"><div className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059]">{guide.eyebrow}</div><h3 className="mt-3 font-serif text-3xl leading-[.98]">{guideLabels[slug]}</h3><p className="mt-3 text-sm leading-6 text-[#6f6a61]">{guide.metaDescription}</p><span className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em]">Read guide <ArrowRight size={14} /></span></div></Link>;
       })}</div>
     </section>)}
   </PageShell>;

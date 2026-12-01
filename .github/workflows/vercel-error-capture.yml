@@ -45,7 +45,9 @@ jobs:
       - name: Save the last 70 minutes of errors
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: node tools/site-report/collect_logs.mjs . --recent=70m --host=vercel
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then echo "VERCEL_TOKEN secret not set yet; skipping"; exit 0; fi
+          node tools/site-report/collect_logs.mjs . --recent=70m --host=vercel
       - name: Commit if anything new
         run: |
           git add reports/logs

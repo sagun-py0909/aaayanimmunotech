@@ -41,12 +41,146 @@
       "avgPosition": 16.6
     }
   },
+  "weekly": [
+    {
+      "week": "2026-08-24",
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "week": "2026-08-31",
+      "clicks": 2,
+      "impressions": 36
+    },
+    {
+      "week": "2026-09-07",
+      "clicks": 2,
+      "impressions": 70
+    },
+    {
+      "week": "2026-09-14",
+      "clicks": 5,
+      "impressions": 84
+    },
+    {
+      "week": "2026-09-21",
+      "clicks": 6,
+      "impressions": 76
+    },
+    {
+      "week": "2026-09-28",
+      "clicks": 8,
+      "impressions": 88
+    },
+    {
+      "week": "2026-10-05",
+      "clicks": 5,
+      "impressions": 89
+    },
+    {
+      "week": "2026-10-12",
+      "clicks": 3,
+      "impressions": 96
+    },
+    {
+      "week": "2026-10-19",
+      "clicks": 6,
+      "impressions": 154
+    },
+    {
+      "week": "2026-10-26",
+      "clicks": 15,
+      "impressions": 153
+    },
+    {
+      "week": "2026-11-02",
+      "clicks": 11,
+      "impressions": 144
+    },
+    {
+      "week": "2026-11-09",
+      "clicks": 11,
+      "impressions": 198
+    },
+    {
+      "week": "2026-11-16",
+      "clicks": 25,
+      "impressions": 705
+    },
+    {
+      "week": "2026-11-23",
+      "clicks": 25,
+      "impressions": 1040
+    }
+  ],
   "queries": {
     "total": 297,
     "top10": 121,
     "positions11to20": 62,
     "beyond20": 108
   },
+  "nearPageOne": [
+    {
+      "query": "cold plunge tub",
+      "clicks": 1,
+      "impressions": 44,
+      "position": 12.09
+    },
+    {
+      "query": "hbot chamber price",
+      "clicks": 0,
+      "impressions": 28,
+      "position": 10.46
+    },
+    {
+      "query": "cryotherapy machine price in india",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 8.58
+    },
+    {
+      "query": "cryotherapy chamber cost in india",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 9.83
+    },
+    {
+      "query": "red light therapy panel india",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 12.61
+    },
+    {
+      "query": "sensory deprivation tank mumbai",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 10.31
+    },
+    {
+      "query": "red light therapy hyderabad",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 9.36
+    },
+    {
+      "query": "cryotherapy chamber price",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 9.45
+    },
+    {
+      "query": "cryo chamber cost",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 8.7
+    },
+    {
+      "query": "hard shell vs. soft shell hyperbaric chamber",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 11.2
+    }
+  ],
   "tracked": [
     {
       "query": "cold plunge tub",

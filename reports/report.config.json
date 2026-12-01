@@ -1,0 +1,44 @@
+{
+  "client": "AAAyan Immunotech",
+  "site": "https://aaayanimmunotech.co.in",
+  "hosts": [
+    {
+      "type": "vercel"
+    }
+  ],
+  "trackedQueries": [
+    "cold plunge tub",
+    "hbot chamber price",
+    "cryotherapy machine price in india",
+    "cryotherapy chamber cost in india",
+    "red light therapy panel india",
+    "sensory deprivation tank mumbai",
+    "red light therapy hyderabad",
+    "hard shell vs. soft shell hyperbaric chamber",
+    "cold plunge india",
+    "hyperbaric oxygen chamber price",
+    "hbot machine cost",
+    "hyperbaric oxygen therapy machine price",
+    "aaayan"
+  ],
+  "email": {
+    "to": [],
+    "subjectPrefix": "AAAyan Immunotech website report"
+  },
+  "brand": {
+    "primary": "#4E141D",
+    "accent": "#C5A059"
+  },
+  "pageLabels": {
+    "/": "Homepage",
+    "/cryotherapy-chambers.html": "Cryotherapy chambers",
+    "/cold-plunge.html": "Cold plunge",
+    "/build-your-centre.html": "Build your centre",
+    "/locations/delhi-ncr": "Delhi NCR city page",
+    "/locations/chennai": "Chennai city page",
+    "/locations/mumbai": "Mumbai city page",
+    "/locations/hyderabad": "Hyderabad city page",
+    "/locations/bengaluru": "Bengaluru city page",
+    "/products/red-light-panel": "Red light panel"
+  }
+}

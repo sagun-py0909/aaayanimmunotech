@@ -1,0 +1,54 @@
+# Copy to .github/workflows/vercel-error-capture.yml in a project hosted on Vercel.
+# Vercel keeps runtime logs for about an hour (Hobby) to a day (Pro), so this job saves any errors
+# every hour into reports/logs/<YYYY-MM>.jsonl, where the monthly report reads them.
+# It commits only when new errors were found, so quiet hours leave no trace in git history.
+#
+# Setup (once per repo):
+#   1. Vercel → Account settings → Tokens → create a token with access to this project.
+#   2. GitHub repo → Settings → Secrets and variables → Actions → New secret: VERCEL_TOKEN.
+#   3. Commit .vercel/project.json or add secrets VERCEL_ORG_ID and VERCEL_PROJECT_ID.
+#   4. Copy the skill's scripts into tools/site-report/ (the job runs them from there).
+name: Vercel error capture
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour, at :07
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vercel-error-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global vercel@latest
+      - name: Link project
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_4ub21hKReJYym8Fm66eEqp5b
+          VERCEL_PROJECT_ID: prj_slmc4EIFnIFce13KU2E58E5xr1Kc
+        run: |
+          if [ ! -f .vercel/project.json ]; then
+            mkdir -p .vercel
+            printf '{"orgId":"%s","projectId":"%s"}' "$VERCEL_ORG_ID" "$VERCEL_PROJECT_ID" > .vercel/project.json
+          fi
+      - name: Save the last 70 minutes of errors
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: node tools/site-report/collect_logs.mjs . --recent=70m --host=vercel
+      - name: Commit if anything new
+        run: |
+          git add reports/logs
+          if git diff --cached --quiet; then echo "No new errors"; exit 0; fi
+          git -c user.name="site-report bot" -c user.email="actions@users.noreply.github.com" commit -m "Save Vercel error logs"
+          git pull --rebase --autostash && git push

@@ -126,3 +126,7 @@ server/data/
 package-lock.json
 PHOTO-*.jpg
 
+
+# Monthly site reports: keep the saved error logs and the PDFs (see reports/README.md)
+!reports/logs/
+!reports/*/*.pdf

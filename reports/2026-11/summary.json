@@ -1,0 +1,254 @@
+{
+  "month": "2026-11",
+  "source": "Google Search Console, Performance on Search, web, last 3 months",
+  "range": {
+    "from": "2026-08-30",
+    "to": "2026-11-29"
+  },
+  "threeMonthTotal": {
+    "clicks": 124,
+    "impressions": 2935,
+    "ctrPct": 4.22,
+    "avgPosition": 15.5
+  },
+  "byMonth": {
+    "2026-08": {
+      "days": 2,
+      "clicks": 0,
+      "impressions": 9,
+      "ctrPct": 0,
+      "avgPosition": 16.5
+    },
+    "2026-09": {
+      "days": 30,
+      "clicks": 18,
+      "impressions": 294,
+      "ctrPct": 6.12,
+      "avgPosition": 12.3
+    },
+    "2026-10": {
+      "days": 31,
+      "clicks": 33,
+      "impressions": 533,
+      "ctrPct": 6.19,
+      "avgPosition": 13
+    },
+    "2026-11": {
+      "days": 29,
+      "clicks": 73,
+      "impressions": 2099,
+      "ctrPct": 3.48,
+      "avgPosition": 16.6
+    }
+  },
+  "queries": {
+    "total": 297,
+    "top10": 121,
+    "positions11to20": 62,
+    "beyond20": 108
+  },
+  "tracked": [
+    {
+      "query": "cold plunge tub",
+      "clicks": 1,
+      "impressions": 44,
+      "position": 12.09
+    },
+    {
+      "query": "hbot chamber price",
+      "clicks": 0,
+      "impressions": 28,
+      "position": 10.46
+    },
+    {
+      "query": "cryotherapy machine price in india",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 8.58
+    },
+    {
+      "query": "cryotherapy chamber cost in india",
+      "clicks": 0,
+      "impressions": 24,
+      "position": 9.83
+    },
+    {
+      "query": "red light therapy panel india",
+      "clicks": 0,
+      "impressions": 18,
+      "position": 12.61
+    },
+    {
+      "query": "sensory deprivation tank mumbai",
+      "clicks": 0,
+      "impressions": 13,
+      "position": 10.31
+    },
+    {
+      "query": "red light therapy hyderabad",
+      "clicks": 0,
+      "impressions": 11,
+      "position": 9.36
+    },
+    {
+      "query": "hard shell vs. soft shell hyperbaric chamber",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 11.2
+    },
+    {
+      "query": "cold plunge india",
+      "clicks": 0,
+      "impressions": 10,
+      "position": 15.8
+    },
+    {
+      "query": "hyperbaric oxygen chamber price",
+      "clicks": 0,
+      "impressions": 37,
+      "position": 5.24
+    },
+    {
+      "query": "hbot machine cost",
+      "clicks": 0,
+      "impressions": 25,
+      "position": 3.96
+    },
+    {
+      "query": "hyperbaric oxygen therapy machine price",
+      "clicks": 0,
+      "impressions": 20,
+      "position": 2.5
+    },
+    {
+      "query": "aaayan",
+      "clicks": 1,
+      "impressions": 32,
+      "position": 3.03
+    }
+  ],
+  "topPages": [
+    {
+      "path": "/",
+      "clicks": 44,
+      "impressions": 232
+    },
+    {
+      "path": "/cryotherapy-chambers.html",
+      "clicks": 17,
+      "impressions": 480
+    },
+    {
+      "path": "/cold-plunge.html",
+      "clicks": 8,
+      "impressions": 191
+    },
+    {
+      "path": "/build-your-centre.html",
+      "clicks": 8,
+      "impressions": 118
+    },
+    {
+      "path": "/locations/delhi-ncr",
+      "clicks": 5,
+      "impressions": 106
+    },
+    {
+      "path": "/products/red-light-panel",
+      "clicks": 4,
+      "impressions": 109
+    },
+    {
+      "path": "/locations/chennai",
+      "clicks": 4,
+      "impressions": 52
+    },
+    {
+      "path": "/guides/cryotherapy-buying-guide",
+      "clicks": 3,
+      "impressions": 73
+    },
+    {
+      "path": "/equipment/red-light-therapy",
+      "clicks": 3,
+      "impressions": 64
+    },
+    {
+      "path": "/locations",
+      "clicks": 3,
+      "impressions": 59
+    },
+    {
+      "path": "/hyperbaric-oxygen-chambers.html",
+      "clicks": 2,
+      "impressions": 238
+    },
+    {
+      "path": "/equipment/cryotherapy-chambers",
+      "clicks": 2,
+      "impressions": 49
+    },
+    {
+      "path": "/blog/top-wellness-recovery-equipment-india",
+      "clicks": 2,
+      "impressions": 43
+    },
+    {
+      "path": "/products/red-light-mask",
+      "clicks": 2,
+      "impressions": 43
+    },
+    {
+      "path": "/sector_4.html",
+      "clicks": 2,
+      "impressions": 42
+    }
+  ],
+  "devices": [
+    {
+      "device": "Mobile",
+      "clicks": 70,
+      "impressions": 1563,
+      "position": 9.05
+    },
+    {
+      "device": "Desktop",
+      "clicks": 52,
+      "impressions": 1347,
+      "position": 23.05
+    },
+    {
+      "device": "Tablet",
+      "clicks": 2,
+      "impressions": 25,
+      "position": 13.64
+    }
+  ],
+  "countriesTop5": [
+    {
+      "country": "India",
+      "clicks": 103,
+      "impressions": 2346
+    },
+    {
+      "country": "United States",
+      "clicks": 6,
+      "impressions": 197
+    },
+    {
+      "country": "China",
+      "clicks": 4,
+      "impressions": 8
+    },
+    {
+      "country": "Iraq",
+      "clicks": 3,
+      "impressions": 4
+    },
+    {
+      "country": "United Arab Emirates",
+      "clicks": 2,
+      "impressions": 46
+    }
+  ]
+}

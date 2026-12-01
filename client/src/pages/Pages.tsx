@@ -42,6 +42,8 @@ export function Contact() {
   };
   // A "Request a quotation" button on a product page arrives with ?product=<id>, so the form opens on that system.
   const requested = catalogue.find((item) => item.id === new URLSearchParams(search).get("product"));
+  // City pages link here with ?city=<name>, so the project location is already filled in.
+  const requestedCity = (new URLSearchParams(search).get("city") ?? "").slice(0, 60);
   const fieldClass = "mt-3 w-full border-b border-[#4E141D]/20 bg-transparent py-3 text-sm outline-none focus:border-[#C5A059]";
   return <div className="min-h-screen bg-[#f4f1ea] text-[#4E141D]"><SiteHeader /><main className="mx-auto grid max-w-[1440px] gap-14 px-5 pb-24 pt-36 lg:grid-cols-[.75fr_1.25fr] lg:px-16">
     <div>
@@ -61,7 +63,7 @@ export function Contact() {
         <label className="text-[10px] uppercase tracking-[0.16em] text-[#6f6a61]">Name<input name="name" required className={fieldClass} placeholder="Full name" /></label>
         <label className="text-[10px] uppercase tracking-[0.16em] text-[#6f6a61]">Work email<input name="email" required type="email" className={fieldClass} placeholder="you@company.com" /></label>
         <label className="text-[10px] uppercase tracking-[0.16em] text-[#6f6a61]">Organisation<input name="company" className={fieldClass} placeholder="Organisation or institution" /></label>
-        <label className="text-[10px] uppercase tracking-[0.16em] text-[#6f6a61]">City<input name="city" className={fieldClass} placeholder="Project location" /></label>
+        <label className="text-[10px] uppercase tracking-[0.16em] text-[#6f6a61]">City<input name="city" defaultValue={requestedCity} className={fieldClass} placeholder="Project location" /></label>
         <label className="text-[10px] uppercase tracking-[0.16em] text-[#6f6a61]">Phone<input name="phone" type="tel" className={fieldClass} placeholder="Optional, for a faster reply" /></label>
       </div>
       <div className="mt-7 grid gap-6 sm:grid-cols-2">

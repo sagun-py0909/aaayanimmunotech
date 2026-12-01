@@ -11,6 +11,7 @@ import { BlogIndex, BlogPostPage } from "./pages/Blog";
 import { EquipmentPage, GuidePage, Guides } from "./pages/ContentPages";
 import Home from "./pages/Home";
 import CRM from "./pages/CRM";
+import { CityDetail, Locations } from "./pages/Locations";
 import Login from "./pages/Login";
 import { Contact, ProductDetail, Support } from "./pages/Pages";
 import Products from "./pages/Products";
@@ -62,6 +63,8 @@ function Router() {
       <Route path="/equipment/:slug" component={EquipmentPage} />
       <Route path="/sectors" component={Sectors} />
       <Route path="/sectors/:slug" component={SectorDetail} />
+      <Route path="/locations" component={Locations} />
+      <Route path="/locations/:slug" component={CityDetail} />
       <Route path="/guides" component={Guides} />
       <Route path="/guides/:slug" component={GuidePage} />
       <Route path="/blog" component={BlogIndex} />

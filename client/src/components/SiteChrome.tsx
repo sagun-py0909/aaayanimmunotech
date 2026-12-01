@@ -2,6 +2,7 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import { ArrowRight, Check, ChevronDown, Mail, Menu, MessageCircle, Phone, Plus, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { categories, contact, equipmentPages, guideGroups, guideLabels, sectors, stats, type Product } from "@/data/site";
+import { cityPages } from "@shared/locations";
 
 export const pad = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -111,6 +112,10 @@ export function SiteFooter() {
               <ul className={`text-xs text-white/55 ${"wide" in column ? "columns-2 gap-8 [&>li]:mb-3 [&>li]:break-inside-avoid" : "space-y-3"}`}>{column.links.map((link) => <li key={link.href}><Link href={link.href} className="transition hover:text-white">{link.label}</Link></li>)}</ul>
             </div>)}
           </div>
+        </nav>
+        <nav aria-label="Locations" className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 py-6 text-xs text-white/55">
+          <Link href="/locations" className="text-[9px] uppercase tracking-[0.22em] text-[#C5A059] hover:text-white">Locations</Link>
+          {cityPages.map((page) => <Link key={page.slug} href={`/locations/${page.slug}`} className="transition hover:text-white">{page.city}</Link>)}
         </nav>
         <div className="flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[9px] uppercase tracking-[0.15em] text-white/40 sm:flex-row">
           <span>© 2026 AAAyan Immunotech. All rights reserved.</span>

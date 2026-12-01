@@ -1,5 +1,6 @@
 import { catalogue, categories, categoryImage, contact, equipmentPages, guideImages, guideLabels, guides, plainText, productAliases, productsForLegacyCategory, sectors, type Product } from "./site";
 import type { Faq } from "./content-types";
+import { cityPages, cityPhoto, locationsIndex } from "./locations";
 import { categorySlug, htmlToText, wordCount, type PostSummary, type PublicPost } from "./blog";
 
 // Production host is the apex domain — www and http both 301 to it, so every canonical must match.
@@ -198,6 +199,41 @@ function buildEntries(): SeoEntry[] {
   }
 
   entries.push({
+    path: "/locations",
+    title: locationsIndex.metaTitle,
+    description: locationsIndex.metaDescription,
+    ogType: "website",
+    image: absolute(cityPhoto(locationsIndex.photo)),
+    imageAlt: "Wellness equipment installation across India",
+    changefreq: "monthly",
+    priority: 0.7,
+    graph: [webPage("CollectionPage", "/locations", "Locations"), breadcrumb([["Home", "/"], ["Locations", "/locations"]])],
+  });
+
+  // City pages: a Service with the city as its area. No LocalBusiness or street address — there is no
+  // confirmed office in these cities, and a made-up NAP would hurt local ranking.
+  for (const page of cityPages) {
+    const path = `/locations/${page.slug}`;
+    const image = absolute(cityPhoto(page.photo));
+    entries.push({
+      path,
+      title: page.metaTitle,
+      description: page.metaDescription,
+      ogType: "website",
+      image,
+      imageAlt: `Wellness equipment installation in ${page.city}`,
+      changefreq: "monthly",
+      priority: 0.7,
+      graph: [
+        webPage("WebPage", path, plainText(page.headingHtml), { primaryImageOfPage: { "@type": "ImageObject", url: image } }),
+        { "@type": "Service", "@id": `${SITE}${path}#service`, serviceType: "Wellness equipment supply, installation and commissioning", name: `Wellness equipment supply and installation in ${page.city}`, provider: { "@id": `${SITE}/#organization` }, areaServed: { "@type": "City", name: page.city, containedInPlace: { "@type": "State", name: page.state } }, description: page.metaDescription, image },
+        ...faqPage(page.faqs),
+        breadcrumb([["Home", "/"], ["Locations", "/locations"], [page.city, path]]),
+      ],
+    });
+  }
+
+  entries.push({
     path: "/guides",
     title: `Wellness Equipment Buying Guides India | ${BRAND}`,
     description: "Cost guides for HBOT, cryotherapy and red light therapy equipment, chamber installation requirements, and how to set up a wellness or recovery centre in India.",
@@ -272,6 +308,10 @@ export const legacyRedirects: Record<string, string> = {
   "/product_page.html": "/products/red-light-pbm-therapy-beds",
   "/contact.html": "/contact",
   "/blogs": "/blog",
+  // Posts from the earlier blog that no longer exist, sent to the closest current page.
+  "/blog/red-light-therapy-benefits": "/products/red-light-pbm-therapy-beds",
+  "/blog/hyperbaric-oxygen-therapy-benefits": "/products/hyperbaric-oxygen-hbot",
+  "/blog/top-wellness-recovery-equipment-india": "/products",
   // The 13 model pages the redesign carried before the catalogue moved to modalities.
   ...Object.fromEntries(Object.entries({
     "oxyl-25": "hyperbaric-oxygen-hbot",

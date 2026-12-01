@@ -2,6 +2,7 @@
 // read every heading, specification, FAQ and internal link without executing JavaScript.
 // React replaces #root cleanly on load. Mirrors server/blog-render.ts.
 import type { Block, ContentPage, Faq } from "../shared/content-types";
+import { cityPages, locationsIndex } from "../shared/locations";
 import { normalisePath } from "../shared/seo";
 import {
   catalogue,
@@ -54,12 +55,12 @@ const renderBlocks = (blocks: Block[]) =>
     .join("");
 
 const siteNav = () =>
-  `<header><nav aria-label="Primary"><a href="/">AAAyan Immunotech</a> · <a href="/products">Products</a> · <a href="/sectors">Sectors</a> · <a href="/guides">Buying guides</a> · <a href="/blog">Blog</a> · <a href="/support">Support</a> · <a href="/contact">Contact</a></nav></header>`;
+  `<header><nav aria-label="Primary"><a href="/">AAAyan Immunotech</a> · <a href="/products">Products</a> · <a href="/sectors">Sectors</a> · <a href="/locations">Locations</a> · <a href="/guides">Buying guides</a> · <a href="/blog">Blog</a> · <a href="/support">Support</a> · <a href="/contact">Contact</a></nav></header>`;
 
 const siteFooter = () =>
   `<footer><p>${escapeHtml(contact.region)} · <a href="mailto:${contact.email}">${contact.email}</a> · <a href="tel:${contact.phone.replace(/\s/g, "")}">${escapeHtml(contact.phone)}</a></p><nav aria-label="Equipment and guides">${equipmentPages
     .map((p) => `<a href="/equipment/${p.slug}">${escapeHtml(p.breadcrumb)}</a>`)
-    .join(" · ")} · ${guides.map((g) => `<a href="/guides/${g.slug}">${escapeHtml(guideLabels[g.slug] ?? g.breadcrumb)}</a>`).join(" · ")}</nav></footer>`;
+    .join(" · ")} · ${guides.map((g) => `<a href="/guides/${g.slug}">${escapeHtml(guideLabels[g.slug] ?? g.breadcrumb)}</a>`).join(" · ")}</nav><nav aria-label="Locations">${cityPages.map((c) => `<a href="/locations/${c.slug}">Wellness equipment in ${escapeHtml(c.city)}</a>`).join(" · ")}</nav></footer>`;
 
 const wrap = (body: string) => `<div class="blog-ssr">${siteNav()}<main>${body}</main>${siteFooter()}</div>`;
 
@@ -160,6 +161,41 @@ function renderSectorDetail(slug: string): string | null {
   `);
 }
 
+function renderLocationsIndex(): string {
+  const items = cityPages
+    .map((c) => `<li><a href="/locations/${c.slug}"><h2>Wellness equipment in ${escapeHtml(c.city)}</h2></a><p>${escapeHtml(c.intro)}</p></li>`)
+    .join("");
+  return wrap(`${breadcrumb([["Home", "/"], ["Locations", "/locations"]])}<h1>Wellness equipment supply and installation across India</h1><p>${escapeHtml(locationsIndex.intro)}</p><ul>${items}</ul><p><a href="/contact">Request a quotation</a></p>`);
+}
+
+function renderCity(slug: string): string | null {
+  const page = cityPages.find((c) => c.slug === slug);
+  if (!page) return null;
+  const notes = page.siteNotes.map((n) => `<li><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.body)}</p></li>`).join("");
+  const products = page.products
+    .map((id) => catalogue.find((p) => p.id === id))
+    .filter((p): p is (typeof catalogue)[number] => Boolean(p))
+    .map((p) => `<li><a href="/products/${p.id}">${escapeHtml(p.name)}</a> — ${escapeHtml(p.type)}. ${escapeHtml(p.description)}</li>`)
+    .join("");
+  const sectorLinks = sectors
+    .filter((s) => page.sectors.includes(s.slug))
+    .map((s) => `<a href="/sectors/${s.slug}">${escapeHtml(s.title)}</a>`)
+    .join(" · ");
+  const others = cityPages.filter((c) => c.slug !== page.slug).map((c) => `<a href="/locations/${c.slug}">${escapeHtml(c.city)}</a>`).join(" · ");
+  return wrap(`
+    ${breadcrumb([["Home", "/"], ["Locations", "/locations"], [page.city, `/locations/${page.slug}`]])}
+    <h1>${plainText(page.headingHtml)}</h1>
+    <p>${escapeHtml(page.intro)}</p>
+    <p>Areas covered include ${escapeHtml(page.areas.join(", "))} and the rest of ${escapeHtml(page.state)}.</p>
+    <p><a href="/contact?city=${encodeURIComponent(page.city)}">Request a quotation for ${escapeHtml(page.city)}</a></p>
+    <section><h2>Site planning in ${escapeHtml(page.city)}</h2><ul>${notes}</ul></section>
+    <section><h2>Systems most requested</h2><ul>${products}</ul></section>
+    <section><h2>Sectors</h2><p>${sectorLinks}</p></section>
+    ${renderFaqs(page.faqs)}
+    <section><h2>Other cities</h2><p>${others}</p></section>
+  `);
+}
+
 function renderGuidesIndex(): string {
   const items = guides
     .map((g) => `<li><a href="/guides/${g.slug}"><h2>${escapeHtml(guideLabels[g.slug] ?? g.breadcrumb)}</h2></a><p>${escapeHtml(g.metaDescription)}</p></li>`)
@@ -202,6 +238,8 @@ export function renderSeoPage(pathname: string): string {
   }
   if (path === "/sectors") return renderSectorsIndex();
   if (path.startsWith("/sectors/")) return renderSectorDetail(path.slice("/sectors/".length)) ?? "";
+  if (path === "/locations") return renderLocationsIndex();
+  if (path.startsWith("/locations/")) return renderCity(path.slice("/locations/".length)) ?? "";
   if (path === "/guides") return renderGuidesIndex();
   if (path.startsWith("/guides/")) {
     const page = guides.find((p) => p.slug === path.slice("/guides/".length));

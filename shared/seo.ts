@@ -148,18 +148,25 @@ function buildEntries(): SeoEntry[] {
       imageAlt: `${item.name} — ${item.type}`,
       changefreq: "monthly",
       priority: 0.8,
-      // No `offers`: pricing is quote-on-request, and a placeholder price would violate structured-data policy.
+      // Not a schema.org Product: Google's product snippets need a price, rating or reviews, and every system
+      // here is quote-on-request with no reviews. A Product without them is flagged invalid in Search Console,
+      // so each page describes what is actually sold — supply, installation and commissioning of the system.
       graph: [
+        webPage("ItemPage", path, `${item.name} — ${item.type}`, {
+          primaryImageOfPage: { "@type": "ImageObject", url: primaryImage },
+          mainEntity: { "@id": `${SITE}${path}#service` },
+        }),
         {
-          "@type": "Product",
-          "@id": `${SITE}${path}#product`,
-          name: item.name,
+          "@type": "Service",
+          "@id": `${SITE}${path}#service`,
+          name: `${item.name} supply and installation`,
+          serviceType: item.type,
           description: item.description,
-          category: item.type,
           image: item.images.map((image) => absolute(image)),
-          brand: { "@type": "Brand", name: BRAND },
           url: `${SITE}${path}`,
-          additionalProperty: item.specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+          provider: { "@id": `${SITE}/#organization` },
+          brand: { "@type": "Brand", name: BRAND },
+          areaServed: { "@type": "Country", name: "India" },
           isRelatedTo: { "@id": `${SITE}/#installation-service` },
         },
         ...videoNodes,

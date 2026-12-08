@@ -138,6 +138,7 @@ function buildEntries(): SeoEntry[] {
       description: item.description,
       thumbnailUrl: absolute(video.poster),
       contentUrl: absolute(video.src),
+      uploadDate: video.uploadDate,
     }));
     entries.push({
       path,

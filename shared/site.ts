@@ -18,12 +18,15 @@ export type Product = {
   /** Product photography plus the site photography that suits the modality. */
   gallery: string[];
   /** Product videos, each with a poster frame shown before it plays. */
-  videos?: { src: string; poster: string }[];
+  videos?: Video[];
   badge?: string;
   sectors: string[];
   /** Health benefits shown as icons below the photos; icon names are lucide-react icons. */
   benefits?: Benefits;
 };
+
+/** uploadDate is required: Google marks a VideoObject without it invalid. Use the date the video went live, ISO 8601 with offset. */
+export type Video = { src: string; poster: string; uploadDate: string };
 
 export type Benefits = {
   headline: string;
@@ -49,12 +52,12 @@ export const contact = {
 
 // The client's full product range, star products first. Each product is photos plus one line.
 // Where no photo exists yet (body mass analyser) the image is an AAAyan placeholder card.
-type Entry = { id: string; name: string; type: string; guide: string; description: string; photos: string[]; sectors: string[]; badge?: string; videos?: { src: string; poster: string }[] };
+type Entry = { id: string; name: string; type: string; guide: string; description: string; photos: string[]; sectors: string[]; badge?: string; videos?: Video[] };
 
 const media = (file: string) => `/images/products/${file.includes(".") ? file : `${file}.webp`}`;
 
 const range: Entry[] = [
-  { id: "hyperbaric-oxygen-hbot", name: "HBOT – Luxury Model", type: "Hyperbaric oxygen chamber", guide: "hbot-buying-guide", badge: "Star product", description: "Hard-shell and soft-shell hyperbaric oxygen chambers, from seated luxury models to compact home units.", photos: ["hyperbaric-oxygen-hbot.jpg", "diamond-gold", "diamond-5000-3", "hbot-5000-mono-suite", "hbot-5000-black-lounge", "hbot-blue-multiplace", "hbot-black-interior-seated"], videos: [{ src: "/videos/hbot-5000-mono.mp4", poster: "/videos/hbot-5000-mono-poster.webp" }], sectors: ["clinical-medical", "sports-performance", "gyms-spas-hotels", "personal-residential"] },
+  { id: "hyperbaric-oxygen-hbot", name: "HBOT – Luxury Model", type: "Hyperbaric oxygen chamber", guide: "hbot-buying-guide", badge: "Star product", description: "Hard-shell and soft-shell hyperbaric oxygen chambers, from seated luxury models to compact home units.", photos: ["hyperbaric-oxygen-hbot.jpg", "diamond-gold", "diamond-5000-3", "hbot-5000-mono-suite", "hbot-5000-black-lounge", "hbot-blue-multiplace", "hbot-black-interior-seated"], videos: [{ src: "/videos/hbot-5000-mono.mp4", poster: "/videos/hbot-5000-mono-poster.webp", uploadDate: "2026-10-27T13:29:57+05:30" }], sectors: ["clinical-medical", "sports-performance", "gyms-spas-hotels", "personal-residential"] },
   { id: "whole-body-cryotherapy-chambers", name: "Whole Body Cryo", type: "Electric cryotherapy chamber", guide: "cryotherapy-buying-guide", description: "Nitrogen-free electric whole-body cryotherapy cabins.", photos: ["whole-body-cryo-cabin-purple", "whole-body-cryo-cabin-mist", "whole-body-cryotherapy-chambers.jpg", "wbc-4", "aurora-electric-1"], sectors: ["sports-performance", "gyms-spas-hotels", "clinical-medical"] },
   { id: "red-light-pbm-therapy-beds", name: "Red Light Bed", type: "Red light therapy bed", guide: "red-light-therapy-buying-guide", description: "Full-body red light therapy beds.", photos: ["red-light-pbm-therapy-beds.jpg", "red-light-pbm-therapy-beds-2.jpg", "red-light-bed-session", "red-light-bed-studio-white", "red-light-bed-clamshell", "red-light-bed-tunnel", "red-light-bed-poster-benefits", "red-light-bed-poster-full-body", "red-light-bed-poster-joints"], sectors: ["clinical-medical", "gyms-spas-hotels", "sports-performance"] },
   { id: "partial-body-cryo", name: "Partial Body Cryo", type: "Nitrogen cryotherapy cabin", guide: "cryotherapy-buying-guide", description: "Nitrogen cryo cabins with the head kept outside the chamber, including a portable model.", photos: ["partial-cryo-2", "aurora-portable-1"], sectors: ["sports-performance", "gyms-spas-hotels"] },

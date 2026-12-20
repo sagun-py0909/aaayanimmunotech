@@ -152,6 +152,11 @@ export const cityPages: CityPage[] = [
   },
 ];
 
+// City searches such as "cryotherapy hyderabad" are often people looking for a session. Every city page
+// says plainly that AAAyan supplies equipment, so the enquiries it brings are from buyers.
+export const buyerNote = (city: string) =>
+  `AAAyan Immunotech supplies and installs equipment for clinics, gyms, hotels, workplaces and homes in ${city}. We do not run therapy sessions.`;
+
 export const cityPhoto = (name: string) => `/images/photos/${name}.webp`;
 
 export const locationsIndex = {

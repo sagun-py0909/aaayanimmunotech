@@ -34,7 +34,7 @@ const ORGANIZATION: Node = {
   "@type": "Organization",
   "@id": `${SITE}/#organization`,
   name: BRAND,
-  alternateName: "AAAyan",
+  alternateName: ["AAAyan", "AAAYAN Immunotech", "Aaayan Immunotech"],
   telephone: contact.phone,
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/images/aaayan-logo-with-name.svg`, caption: BRAND },
@@ -88,18 +88,20 @@ const productTitles: Record<string, string> = {
   "superhuman-suite": "Full Body Red Light Therapy Bed | Superhuman Suite",
   "longevity-suite": "Photobiomodulation Bed India | Longevity Suite",
   "recovery-suite": "PBM Bed for Sports Team | Recovery Suite",
+  // Near page one for "red light therapy panel india" (Search Console, Dec 2026).
+  "red-light-panel": "Red Light Therapy Panel India | Full Body PBM Panel",
 };
 
 function buildEntries(): SeoEntry[] {
   const entries: SeoEntry[] = [
     {
       path: "/",
-      title: `Wellness Equipment Supplier India | ${BRAND}`,
+      title: `${BRAND} | Wellness Equipment Supplier India`,
       description: "Wellness equipment supplier in India. Hyperbaric oxygen chambers, whole body cryotherapy chambers and commercial red light therapy beds. Request pricing.",
       ogType: "website",
       changefreq: "weekly",
       priority: 1,
-      graph: [ORGANIZATION, WEBSITE, INSTALL_SERVICE, webPage("WebPage", "/", `Wellness Equipment Supplier India | ${BRAND}`, { about: { "@id": `${SITE}/#organization` } }), itemList("Featured wellness equipment", catalogue.slice(0, 6))],
+      graph: [ORGANIZATION, WEBSITE, INSTALL_SERVICE, webPage("WebPage", "/", `${BRAND} | Wellness Equipment Supplier India`, { about: { "@id": `${SITE}/#organization` } }), itemList("Featured wellness equipment", catalogue.slice(0, 6))],
     },
     {
       path: "/products",

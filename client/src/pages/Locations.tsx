@@ -2,7 +2,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { Html, PageShell, ProductCard, SiteFooter, SiteHeader, StatsStrip, pad } from "@/components/SiteChrome";
 import { catalogue, sectors, type Product } from "@/data/site";
-import { cityPages, cityPhoto, locationsIndex } from "@shared/locations";
+import { buyerNote, cityPages, cityPhoto, locationsIndex } from "@shared/locations";
 import { Faqs } from "./ContentPages";
 import NotFound from "./NotFound";
 
@@ -47,6 +47,7 @@ export function CityDetail() {
             <div className="mb-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.32em] text-[#d7c79e]"><span className="h-px w-10 bg-[#d7c79e]" /> {page.state}</div>
             <Html as="h1" html={page.headingHtml} className="font-serif text-[clamp(3rem,5.6vw,6rem)] leading-[.88] tracking-[-0.045em] [&_em]:font-light [&_em]:text-[#d6c6a1]" />
             <p className="mt-6 max-w-[580px] text-[15px] leading-7 text-white/70">{page.intro}</p>
+            <p className="mt-4 max-w-[580px] text-sm leading-6 text-white/80">{buyerNote(page.city)}</p>
             <p className="mt-4 max-w-[580px] text-xs leading-6 text-white/50">Areas covered include {page.areas.join(", ")} and the rest of {page.state}.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={quoteHref} className="group inline-flex items-center gap-3 bg-[#C5A059] px-5 py-3.5 text-[10px] uppercase tracking-[0.18em] text-[#4E141D] transition hover:bg-[#f4e9cc]">Request a quotation <ArrowRight size={14} className="transition group-hover:translate-x-1" /></Link>

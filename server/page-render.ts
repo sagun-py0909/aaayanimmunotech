@@ -2,7 +2,7 @@
 // read every heading, specification, FAQ and internal link without executing JavaScript.
 // React replaces #root cleanly on load. Mirrors server/blog-render.ts.
 import type { Block, ContentPage, Faq } from "../shared/content-types";
-import { cityPages, locationsIndex } from "../shared/locations";
+import { buyerNote, cityPages, locationsIndex } from "../shared/locations";
 import { normalisePath } from "../shared/seo";
 import {
   catalogue,
@@ -186,6 +186,7 @@ function renderCity(slug: string): string | null {
     ${breadcrumb([["Home", "/"], ["Locations", "/locations"], [page.city, `/locations/${page.slug}`]])}
     <h1>${plainText(page.headingHtml)}</h1>
     <p>${escapeHtml(page.intro)}</p>
+    <p>${escapeHtml(buyerNote(page.city))}</p>
     <p>Areas covered include ${escapeHtml(page.areas.join(", "))} and the rest of ${escapeHtml(page.state)}.</p>
     <p><a href="/contact?city=${encodeURIComponent(page.city)}">Request a quotation for ${escapeHtml(page.city)}</a></p>
     <section><h2>Site planning in ${escapeHtml(page.city)}</h2><ul>${notes}</ul></section>
